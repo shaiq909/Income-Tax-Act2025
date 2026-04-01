@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 393 — TDS Complete Guide | Income Tax Act 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #F7F8FC;
+    --surface:   #FFFFFF;
+    --border:    #DDE3EF;
+    --navy:      #1B2E5C;
+    --navy-mid:  #2D4278;
+    --navy-lt:   #EEF1FA;
+    --gold:      #B8860B;
+    --gold-lt:   #FDF6E3;
+    --gold-acc:  #C9960F;
+    --slate:     #4A5568;
+    --slate-l:   #8896A8;
+    --green:     #1A6B4A;
+    --green-lt:  #EAF6F1;
+    --red:       #B03A2E;
+    --red-lt:    #FDECEA;
+    --orange:    #C0620A;
+    --orange-lt: #FEF3E8;
+    --teal:      #0D6E72;
+    --teal-lt:   #E6F5F5;
+    --purple:    #5B2D8E;
+    --purple-lt: #F2EEF9;
+    --text:      #1A202C;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); font-size:14px; line-height:1.6; }
+
+  header { background:var(--navy); position:sticky; top:0; z-index:100; box-shadow:0 2px 16px rgba(27,46,92,0.2); }
+  .hdr { max-width:1200px; margin:0 auto; display:flex; align-items:stretch; }
+  .gs { width:5px; background:var(--gold-acc); flex-shrink:0; }
+  .hc { padding:13px 26px; flex:1; }
+  .ey { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--slate-l); letter-spacing:3px; text-transform:uppercase; margin-bottom:3px; }
+  .ht { font-family:'Playfair Display',serif; font-size:21px; color:#fff; line-height:1.2; }
+  .ht span { color:var(--gold-acc); }
+  .hbadge { background:rgba(201,150,15,0.2); border:1px solid rgba(201,150,15,0.5); color:var(--gold-acc); font-size:10px; font-weight:600; padding:2px 9px; border-radius:20px; letter-spacing:1px; display:inline-block; margin-top:4px; }
+
+  .tnav { background:var(--navy-mid); border-bottom:2px solid rgba(201,150,15,0.25); overflow-x:auto; scrollbar-width:none; }
+  .tnav::-webkit-scrollbar{display:none;}
+  .tni { max-width:1200px; margin:0 auto; padding:0 22px; display:flex; }
+  .tb { font-size:12.5px; font-weight:500; color:rgba(255,255,255,0.5); background:none; border:none; border-bottom:3px solid transparent; padding:12px 16px; cursor:pointer; white-space:nowrap; transition:all 0.2s; position:relative; top:2px; }
+  .tb:hover{color:rgba(255,255,255,0.8);}
+  .tb.active{color:#fff;border-bottom-color:var(--gold-acc);}
+
+  .main { max-width:1200px; margin:0 auto; padding:26px 22px 56px; }
+  .tp { display:none; }
+  .tp.active { display:block; }
+
+  .hero { background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%); border-radius:12px; padding:26px 30px; margin-bottom:22px; border-left:5px solid var(--gold-acc); position:relative; overflow:hidden; }
+  .hero::after { content:'§'; position:absolute; right:24px; top:50%; transform:translateY(-50%); font-size:90px; color:rgba(255,255,255,0.04); font-family:'Playfair Display',serif; pointer-events:none; }
+  .hlbl { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--gold-acc); letter-spacing:3px; text-transform:uppercase; margin-bottom:7px; }
+  .hero h2 { font-family:'Playfair Display',serif; font-size:24px; color:#fff; margin-bottom:8px; }
+  .hero p { color:rgba(255,255,255,0.65); font-size:13px; line-height:1.7; max-width:760px; }
+  .hero p strong { color:var(--gold-acc); }
+
+  .stit { font-family:'Playfair Display',serif; font-size:17px; color:var(--navy); padding-bottom:7px; margin:22px 0 12px; border-bottom:2px solid var(--gold-acc); display:inline-block; }
+  .ssub { font-size:12.5px; font-weight:600; color:var(--navy-mid); margin:18px 0 9px; display:flex; align-items:center; gap:7px; }
+  .ssub::before { content:''; width:3px; height:15px; background:var(--gold-acc); border-radius:2px; display:inline-block; }
+
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:18px; }
+  .g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-bottom:18px; }
+
+  .card { background:var(--surface); border-radius:9px; border:1px solid var(--border); padding:18px; box-shadow:0 1px 6px rgba(27,46,92,0.05); }
+  .card h3 { font-size:13px; font-weight:600; color:var(--navy); margin-bottom:7px; }
+  .card p,.card li { font-size:13px; color:var(--slate); line-height:1.6; }
+  .card ul { padding-left:15px; }
+  .card li { margin-bottom:4px; }
+  .c-gold   { background:var(--gold-lt);   border-color:#E5D080; border-left:3px solid var(--gold); }
+  .c-green  { background:var(--green-lt);  border-color:#A0D4BE; border-left:3px solid var(--green); }
+  .c-red    { background:var(--red-lt);    border-color:#ECA098; border-left:3px solid var(--red); }
+  .c-teal   { background:var(--teal-lt);   border-color:#90C8CC; border-left:3px solid var(--teal); }
+  .c-blue   { background:var(--navy-lt);   border-color:#B0C4E0; border-left:3px solid var(--navy); }
+  .c-purple { background:var(--purple-lt); border-color:#B8A0D0; border-left:3px solid var(--purple); }
+  .c-orange { background:var(--orange-lt); border-color:#E8B888; border-left:3px solid var(--orange); }
+
+  .bdg { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:500; padding:2px 8px; border-radius:10px; white-space:nowrap; background:var(--navy); color:#fff; }
+  .b-green  { background:var(--green);  color:#fff; }
+  .b-red    { background:var(--red);    color:#fff; }
+  .b-orange { background:var(--orange); color:#fff; }
+  .b-teal   { background:var(--teal);   color:#fff; }
+  .b-new    { background:#1A6B4A; color:#fff; font-size:9px; padding:1px 6px; border-radius:8px; }
+  .b-fix    { background:#B03A2E; color:#fff; font-size:9px; padding:1px 6px; border-radius:8px; }
+  .b-gold   { background:var(--gold);   color:#fff; }
+
+  .info { border-radius:8px; padding:13px 16px; display:flex; gap:11px; align-items:flex-start; font-size:13px; line-height:1.6; margin-bottom:14px; }
+  .info .ic { font-size:17px; flex-shrink:0; margin-top:1px; }
+  .info strong { display:block; margin-bottom:2px; }
+  .i-warn  { background:var(--orange-lt); color:#7A3800; border:1px solid #EAB888; }
+  .i-tip   { background:var(--gold-lt);   color:#6B4500; border:1px solid #E0CC70; }
+  .i-note  { background:var(--navy-lt);   color:#1B2E5C; border:1px solid #B0C4E0; }
+  .i-danger{ background:var(--red-lt);    color:#7A1A1A; border:1px solid #ECA098; }
+  .i-fix   { background:#FEF0F0; color:#7A0000; border:2px solid #D87070; }
+  .i-new   { background:#F0FBF5; color:#0A3D22; border:2px solid #60B880; }
+  .i-ok    { background:var(--green-lt);  color:#0E4A30; border:1px solid #A0D4BE; }
+
+  .tbl { width:100%; border-collapse:collapse; border-radius:9px; overflow:hidden; box-shadow:0 1px 8px rgba(27,46,92,0.07); margin-bottom:20px; font-size:12.5px; }
+  .tbl thead { background:var(--navy); color:#fff; }
+  .tbl th { padding:10px 13px; text-align:left; font-weight:600; font-size:11.5px; letter-spacing:0.4px; }
+  .tbl td { padding:9px 13px; border-bottom:1px solid var(--border); color:var(--slate); vertical-align:top; line-height:1.5; }
+  .tbl tr:last-child td { border-bottom:none; }
+  .tbl tr:nth-child(even) { background:#FAFBFE; }
+  .tbl tr:hover { background:#F0F4FF; }
+  .tbl .chg { background:#FFFBEA !important; }
+  .tbl .chg:hover { background:#FFF5CC !important; }
+  .tbl .nwr { background:#EDFBF4 !important; }
+  .tbl .nwr:hover { background:#D8F5E8 !important; }
+
+  .tp-row { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:stretch; margin-bottom:20px; }
+  .pty { border-radius:9px; padding:18px 14px; text-align:center; }
+  .pty .em { font-size:26px; display:block; margin-bottom:5px; }
+  .pty h4 { font-size:11.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:3px; }
+  .pty .role { font-size:11px; font-style:italic; opacity:0.7; margin-bottom:8px; }
+  .pty ul { text-align:left; font-size:11.5px; padding-left:13px; }
+  .pty li { margin-bottom:3px; }
+  .pty-arr { display:flex; align-items:center; justify-content:center; padding:0 7px; font-size:22px; color:var(--gold-acc); }
+  .p-ded { background:var(--teal); color:#fff; }
+  .p-gov { background:var(--navy); color:#fff; }
+  .p-det { background:var(--green); color:#fff; }
+
+  .cg { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+  .cc { background:var(--surface); border-radius:9px; border:1px solid var(--border); padding:15px; display:flex; gap:11px; box-shadow:0 1px 5px rgba(27,46,92,0.05); }
+  .ci { width:38px; height:38px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+  .cc h4 { font-size:12.5px; font-weight:600; margin-bottom:3px; }
+  .cc p { font-size:12px; color:var(--slate); line-height:1.5; }
+
+  .cbanner { background:linear-gradient(135deg,#FFFBF0,#FFF8E0); border:2px solid var(--gold-acc); border-radius:10px; padding:15px 18px; margin-bottom:22px; }
+  .cbanner h3 { font-family:'Playfair Display',serif; font-size:14px; color:var(--navy); margin-bottom:9px; }
+  .clist { display:grid; grid-template-columns:1fr 1fr; gap:5px 18px; }
+  .ci2 { display:flex; align-items:flex-start; gap:5px; font-size:12px; color:var(--slate); line-height:1.45; }
+  .ci2 .dot { color:var(--gold); font-weight:700; flex-shrink:0; }
+
+  .strike { text-decoration:line-through; color:var(--red); }
+  .nv { color:var(--green); font-weight:600; }
+  .mono { font-family:'JetBrains Mono',monospace; font-size:12px; }
+
+  footer { background:var(--navy); color:var(--slate-l); text-align:center; padding:16px 20px; font-size:11.5px; margin-top:36px; }
+  footer strong { color:var(--gold-acc); }
+
+  @media(max-width:768px){
+    .g2,.g3{grid-template-columns:1fr;}
+    .tp-row{grid-template-columns:1fr;}
+    .pty-arr{display:none;}
+    .cg,.clist{grid-template-columns:1fr;}
+    .hero{padding:18px;}
+    .main{padding:18px 12px 40px;}
+  }
+  .tp.active .hero,.tp.active .card,.tp.active .tbl,.tp.active .info{animation:fu 0.3s ease both;}
+  @keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="gs"></div>
+    <div class="hc">
+      <div class="ey">Income Tax Act, 2025 — India</div>
+      <div class="ht">Section 393 — <span>Tax Deducted at Source</span> Complete Guide</div>
+      <span class="hbadge">Effective 1 April 2026 · Corrected per Statutory Text</span>
+    </div>
+  </div>
+</header>
+
+<div class="tnav">
+  <div class="tni">
+    <button class="tb active" onclick="st('t1',this)">① Overview &amp; Changes</button>
+    <button class="tb" onclick="st('t2',this)">② Resident 393(1)</button>
+    <button class="tb" onclick="st('t3',this)">③ Non-Resident 393(2)</button>
+    <button class="tb" onclick="st('t4',this)">④ Any Person 393(3)</button>
+    <button class="tb" onclick="st('t5',this)">⑤ No-Deduction 393(4)&amp;(5)</button>
+    <button class="tb" onclick="st('t6',this)">⑥ Special Rules</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ════════ TAB 1 ════════ -->
+<div id="t1" class="tp active">
+  <div class="hero">
+    <div class="hlbl">Part 1 — Foundation &amp; Key Changes</div>
+    <h2>TDS Restructured — Income Tax Act 2025</h2>
+    <p>The payer deducts tax before handing payment to the recipient. Under the <strong>Income Tax Act, 2025</strong> (effective 1 April 2026), TDS is consolidated into two sections: <strong>Section 392</strong> (Salary only) and <strong>Section 393</strong> (all other payments). "Previous Year" / "Assessment Year" → replaced by <strong>"Tax Year"</strong>.</p>
+  </div>
+
+  <div class="cbanner">
+    <h3>⚡ All Corrections Made — Old Document vs IT Act 2025 Statutory Text</h3>
+    <div class="clist">
+      <div class="ci2"><span class="dot">▶</span><span>Salary TDS → <strong>Section 392</strong>, not 393</span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Insurance commission threshold: <span class="strike">₹15,000</span> → <strong class="nv">₹20,000</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Insurance commission rate: <span class="strike">5%</span> → <strong class="nv">"Rates in force"</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Other brokerage threshold: <span class="strike">₹15,000</span> → <strong class="nv">₹20,000</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Prof./Tech fees threshold: <span class="strike">₹30,000</span> → <strong class="nv">₹50,000</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Dividend threshold: <span class="strike">₹5,000</span> → <strong class="nv">Nil</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Capital market income threshold: <span class="strike">₹5,000</span> → <strong class="nv">₹10,000</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Life insurance maturity rate: <span class="strike">5%</span> → <strong class="nv">2%</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>E-commerce threshold: <span class="strike">₹5L/yr</span> → <strong class="nv">Nil</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Partner remuneration: <span class="strike">Slab rates</span> → <strong class="nv">10% fixed; threshold ₹20,000</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Lottery/winnings rate: <span class="strike">30%</span> → <strong class="nv">"Rates in force"</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Lottery ticket agent: <span class="strike">5%/₹15K</span> → <strong class="nv">2%/₹20,000</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Cash withdrawal: co-op threshold <strong class="nv">₹3 crore</strong>; non-filer 5% slab removed</span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Compulsory acquisition threshold: <span class="strike">Nil</span> → <strong class="nv">₹5,00,000</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Interest on securities rate: <span class="strike">10%</span> → <strong class="nv">"Rates in force"</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Bank/PO interest rate: <span class="strike">10%</span> → <strong class="nv">"Rates in force"</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>New entry 8(iii) — Specified Senior Citizen via bank</span></div>
+      <div class="ci2"><span class="dot">▶</span><span>New entry 8(iv) — Benefits/Perquisites @ 10%; ₹20,000 threshold</span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Bonds after 1 Jul 2023 (IFSC listed): <span class="strike">4%</span> → <strong class="nv">9%</strong></span></div>
+      <div class="ci2"><span class="dot">▶</span><span>Form 16 → <strong class="nv">Form 130</strong>; Form 16A → <strong class="nv">Form 131</strong></span></div>
+    </div>
+  </div>
+
+  <div class="stit">Structure under IT Act 2025</div>
+  <table class="tbl">
+    <thead><tr><th>Section</th><th>Covers</th><th>Key Change from 1961 Act</th></tr></thead>
+    <tbody>
+      <tr class="nwr"><td><span class="mono">Sec 392</span></td><td><strong>Salary TDS only</strong></td><td><span class="b-new bdg">NEW SECTION</span> Separated from 393. Form 16→Form 130; Form 24Q→Form 138.</td></tr>
+      <tr><td><span class="mono">393(1)</span></td><td>Resident — non-salary payments</td><td>Consolidated from ~20 old sections (193–194T). Light color rows = changed entries.</td></tr>
+      <tr><td><span class="mono">393(2)</span></td><td>Non-resident payments</td><td>17 entries; replaces old Sec 195 and related sections.</td></tr>
+      <tr><td><span class="mono">393(3)</span></td><td>Any person — winnings, cash, partner</td><td>7 entries; specific income types regardless of residency.</td></tr>
+      <tr><td><span class="mono">393(4)</span></td><td>No-deduction table</td><td>19 specific exemption conditions — clearly listed in the Act.</td></tr>
+      <tr><td><span class="mono">393(5)</span></td><td>Absolute exemptions</td><td>Govt, RBI, statutory corporations, Mutual Funds — no TDS needed.</td></tr>
+      <tr><td><span class="mono">393(6–9)</span></td><td>Form 15G/15H, OBU, NPS rules</td><td>Declaration, Offshore Banking Unit, and NPS Trust exemptions.</td></tr>
+      <tr><td><span class="mono">Sec 394</span></td><td>TCS — Tax Collected at Source</td><td>Separate section; replaces old Sec 206C series.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="stit">Three Parties in Every TDS Transaction</div>
+  <div class="tp-row">
+    <div class="pty p-ded"><span class="em">🏢</span><h4>Deductor</h4><div class="role">Person making the payment</div><ul><li>Deducts TDS before paying</li><li>Deposits by 7th of next month</li><li>Files quarterly TDS returns</li><li>Issues Form 131 (replaces 16A)</li></ul></div>
+    <div class="pty-arr">→</div>
+    <div class="pty p-gov"><span class="em">🏛️</span><h4>Government</h4><div class="role">Income Tax Department</div><ul><li>Receives TDS via challan</li><li>Maintains records in AIS/26AS</li><li>Allows credit at ITR filing</li><li>Issues refunds if TDS &gt; tax</li></ul></div>
+    <div class="pty-arr">→</div>
+    <div class="pty p-det"><span class="em">👤</span><h4>Deductee</h4><div class="role">Receives net payment</div><ul><li>Receives payment minus TDS</li><li>Credit in Form 26AS / AIS</li><li>Claims TDS vs. tax liability</li><li>Gets refund if excess deducted</li></ul></div>
+  </div>
+
+  <div class="stit">Consequences of Non-Deduction</div>
+  <div class="cg">
+    <div class="cc"><div class="ci" style="background:#FDECEA">🚫</div><div><h4 style="color:var(--red)">Expense Disallowance</h4><p>30% of payment disallowed as business expense if TDS not deducted or deposited.</p></div></div>
+    <div class="cc"><div class="ci" style="background:var(--orange-lt)">📅</div><div><h4 style="color:var(--orange)">Interest — Late Deduction</h4><p>1% per month from the due date of deduction to the date of actual deduction.</p></div></div>
+    <div class="cc"><div class="ci" style="background:var(--orange-lt)">💸</div><div><h4 style="color:var(--orange)">Interest — Late Deposit</h4><p>1.5% per month from date of deduction to date of actual deposit.</p></div></div>
+    <div class="cc"><div class="ci" style="background:var(--purple-lt)">⚖️</div><div><h4 style="color:var(--purple)">Penalty</h4><p>Equal to amount of TDS not deducted — 100% penalty on the unpaid amount.</p></div></div>
+  </div>
+  <div class="info i-danger"><span class="ic">🔒</span><div><strong>Prosecution</strong>Rigorous imprisonment of 3 months to 7 years for wilful default in depositing TDS already collected.</div></div>
+</div>
+
+<!-- ════════ TAB 2 ════════ -->
+<div id="t2" class="tp">
+  <div class="hero">
+    <div class="hlbl">Part 2 — Section 393(1)</div>
+    <h2>Resident Payments — Corrected per IT Act 2025</h2>
+    <p>Section 393(1) covers non-salary payments to <strong>Indian tax residents</strong>. Salary TDS is in Section 392. <strong style="color:#FFD700">Yellow rows</strong> = changed from old Act. <strong style="color:#90EE90">Green rows</strong> = new entries added by IT Act 2025.</p>
+  </div>
+
+  <div class="info i-tip"><span class="ic">💡</span><div><strong>Threshold Rule</strong>TDS on the entire amount once threshold is crossed — not just the excess. <strong>Exception: 8(ii) Purchase of Goods</strong> — TDS only on amount exceeding ₹50 lakh.</div></div>
+
+  <div class="stit">Sl. No. 1 — Commission or Brokerage</div>
+  <table class="tbl">
+    <thead><tr><th>Entry</th><th>Nature of Income</th><th>Payer</th><th>Rate</th><th>Threshold</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr class="chg"><td><span class="mono">1(i)</span></td><td><strong>Insurance Commission</strong> — for soliciting / procuring insurance business (incl. renewal, revival)</td><td>Any person</td><td><span class="bdg">"Rates in force"</span> <span class="b-fix bdg">CHANGED</span></td><td>₹20,000 <span class="b-fix bdg">CHANGED</span></td><td>Rate is NOT a fixed %. Prescribed in Finance Act First Schedule annually. Was: 5% / ₹15,000. Covers LIC agents, general insurance agents, brokers.</td></tr>
+      <tr class="chg"><td><span class="mono">1(ii)</span></td><td><strong>Other Commission / Brokerage</strong> — not being insurance commission</td><td>Specified person</td><td><span class="bdg">2%</span></td><td>₹20,000 <span class="b-fix bdg">CHANGED</span></td><td>Was: ₹15,000. BSNL/MTNL PCO franchisees exempt — 393(4) Sl.1.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="stit">Sl. No. 2 — Rent</div>
+  <table class="tbl">
+    <thead><tr><th>Entry</th><th>Nature</th><th>Payer</th><th>Rate</th><th>Threshold</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mono">2(i)</span></td><td><strong>Rent</strong> — any income by way of rent</td><td><em>Person other than specified person</em> (individuals/HUF below audit threshold)</td><td><span class="bdg">2%</span></td><td>₹50,000/month or part</td><td>Deducted for last month of tax year or last month of tenancy (Note 1).</td></tr>
+      <tr><td><span class="mono">2(ii)(a)</span></td><td><strong>Rent — Machinery / Plant / Equipment</strong></td><td>Specified person</td><td><span class="bdg">2%</span></td><td>₹50,000/month or part</td><td rowspan="2">REIT receiving rent from SPV for directly-owned real estate assets: exempt — 393(4) Sl.2.</td></tr>
+      <tr><td><span class="mono">2(ii)(b)</span></td><td><strong>Rent — Land, Building (incl. factory), Furniture, Fittings</strong></td><td>Specified person</td><td><span class="bdg">10%</span></td><td>₹50,000/month or part</td></tr>
+    </tbody>
+  </table>
+
+  <div class="stit">Sl. No. 3 — Transfer of Immovable Property</div>
+  <table class="tbl">
+    <thead><tr><th>Entry</th><th>Nature</th><th>Payer</th><th>Rate</th><th>Threshold</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mono">3(i)</span></td><td><strong>Property Purchase</strong> — consideration for transfer of immovable property (not agricultural land)</td><td>Person other than those required under 3(iii)</td><td><span class="bdg">1%</span> of higher of consideration or stamp duty value</td><td>₹50 lakh (aggregate of all transferees)</td><td>TDS on full amount. Stamp duty value comparison now explicit in Act.</td></tr>
+      <tr><td><span class="mono">3(ii)</span></td><td><strong>JDA — Joint Development Agreement</strong> (Sec 67(14)) — consideration not in kind</td><td>Any person</td><td><span class="bdg">10%</span></td><td>Nil</td><td>If both 3(i) and 3(ii) apply, only 3(ii) applies — Note 2.</td></tr>
+      <tr class="chg"><td><span class="mono">3(iii)</span></td><td><strong>Compulsory Acquisition</strong> — compensation / enhanced consideration under any law</td><td>Any person</td><td><span class="bdg">10%</span></td><td>₹5,00,000 <span class="b-fix bdg">CHANGED from Nil</span></td><td>TDS only if consideration or stamp duty value ≥ ₹50L AND amount exceeds ₹5L. Awards exempt under Land Acquisition Act 2013 Sec 96 — 393(4) Sl.3.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="stit">Sl. No. 4 — Income from Capital Market</div>
+  <table class="tbl">
+    <thead><tr><th>Entry</th><th>Nature</th><th>Payer</th><th>Rate</th><th>Threshold</th></tr></thead>
+    <tbody>
+      <tr class="chg"><td><span class="mono">4(i)</span></td><td>Income from Mutual Fund units (Sch VII Sl.20/21), Administrator of specified undertaking, or specified company</td><td>Any person</td><td><span class="bdg">10%</span></td><td>₹10,000 <span class="b-fix bdg">CHANGED from ₹5,000</span></td></tr>
+      <tr><td><span class="mono">4(ii)</span></td><td>Distributed income from Business Trust (Sch V Sl.3 &amp; 4) — to unit-holder</td><td>Any Business Trust</td><td><span class="bdg">10%</span></td><td>Nil</td></tr>
+      <tr><td><span class="mono">4(iii)</span></td><td>Income from Investment Fund (Sec 224) — other than exempt portion — to unit-holder</td><td>Investment Fund (Sec 224)</td><td><span class="bdg">10%</span></td><td>Nil</td></tr>
+      <tr><td><span class="mono">4(iv)</span></td><td>Income from Securitisation Trust (Sec 221) — to investor</td><td>Securitisation Trust (Sec 221)</td><td><span class="bdg">10%</span></td><td>Nil</td></tr>
+    </tbody>
+  </table>
+
+  <div class="stit">Sl. No. 5 — Interest Income</div>
+  <div class="info i-fix"><span class="ic">🔴</span><div><strong>Major Correction:</strong> The old document showed all interest TDS rates as a fixed 10%. The IT Act 2025 specifies <u>"Rates in force"</u> for all three interest entries — meaning rates prescribed in the Finance Act First Schedule (currently 10% for residents, but technically prescribed annually).</div></div>
+  <table class="tbl">
+    <thead><tr><th>Entry</th><th>Nature</th><th>Payer</th><th>Rate</th><th>Threshold</th></tr></thead>
+    <tbody>
+      <tr class="chg"><td><span class="mono">5(i)</span></td><td><strong>Interest on Securities</strong></td><td>Any person</td><td><span class="bdg">"Rates in force"</span> <span class="b-fix bdg">CHANGED</span></td><td>₹10,000</td></tr>
+      <tr class="chg"><td><span class="mono">5(ii)</span></td><td><strong>Interest (not on securities)</strong> — from banking companies, co-operative banks, post offices</td><td>Banking co. / Co-op bank / Post office</td><td><span class="bdg">"Rates in force"</span> <span class="b-fix bdg">CHANGED</span></td><td>₹1,00,000 (senior citizens); ₹50,000 (others)</td></tr>
+      <tr class="chg"><td><span class="mono">5(iii)</span></td><td><strong>Interest (not on securities)</strong> — from other specified persons (non-banking)</td><td>Specified person (not 5(ii) payers)</td><td><span class="bdg">"Rates in force"</span> <span class="b-fix bdg">CHANGED</span></td><td>₹10,000</td></tr>
+    </tbody>
+  </table>
+
+  <div class="stit">Sl. No. 6 — Contractors, Professional &amp; Technical Fees</div>
+  <table class="tbl">
+    <thead><tr><th>Entry</th><th>Nature</th><th>Payer</th><th>Rate</th><th>Threshold</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mono">6(i)</span></td><td><strong>Contracts</strong> — work (incl. supply of labour) under contract with a designated person</td><td>Any designated person</td><td>1% (individual/HUF contractor); 2% (others)</td><td>₹30,000 per contract; or ₹1,00,000 aggregate</td><td>Goods carriage owner (≤10 vehicles) with PAN declaration: exempt. Personal-use individual/HUF: exempt — 393(4) Sl.8.</td></tr>
+      <tr><td><span class="mono">6(ii)</span></td><td><strong>Contracts / Professional fees / Commission</strong> — by individual/HUF not covered under 6(i) or 6(iii)</td><td>Individual or HUF (non-specified but above audit limit)</td><td><span class="bdg">2%</span></td><td>₹50,00,000 (fifty lakhs)</td><td>This bracket covers individual/HUF with turnover &gt; ₹1Cr or profession receipts &gt; ₹50L.</td></tr>
+      <tr class="chg"><td><span class="mono">6(iii)(a)</span></td><td><strong>Technical Services fees</strong> (not professional services); royalty for cinematographic films; call centre operators</td><td>Specified person</td><td><span class="bdg">2%</span></td><td>₹50,000 <span class="b-fix bdg">CHANGED from ₹30,000</span></td><td rowspan="2">Director remuneration (non-salary): Nil threshold. Personal-use individual/HUF: exempt — 393(4) Sl.9.</td></tr>
+      <tr class="chg"><td><span class="mono">6(iii)(b)</span></td><td><strong>Professional Services fees; Royalty; Sec 26(2)(h) sums; Director remuneration</strong> (other than salary-TDS)</td><td>Specified person</td><td><span class="bdg">10%</span></td><td>₹50,000 for fees/royalty; Nil for director remuneration <span class="b-fix bdg">CHANGED from ₹30,000</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="stit">Sl. No. 7 — Dividend</div>
+  <div class="info i-fix"><span class="ic">🔴</span><div><strong>Major Correction:</strong> Old document showed dividend threshold as ₹5,000. IT Act 2025 states threshold as <strong>Nil</strong> — TDS applies on every dividend payment by a domestic company. Rate remains 10%. Specific exemptions exist under 393(4) Sl.10.</div></div>
+  <table class="tbl">
+    <thead><tr><th>Entry</th><th>Nature</th><th>Payer</th><th>Rate</th><th>Threshold</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr class="chg"><td><span class="mono">7</span></td><td><strong>Dividend</strong> (incl. preference shares) declared by domestic company</td><td>Any domestic company</td><td><span class="bdg">10%</span></td><td>Nil <span class="b-fix bdg">CHANGED from ₹5,000</span></td><td>Deducted before making any distribution. Exemptions: LIC, GIC, insurers, business trust SPVs, individual ≤₹10,000 by non-cash mode. See 393(4) Sl.10.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="stit">Sl. No. 8 — Other Cases</div>
+  <table class="tbl">
+    <thead><tr><th>Entry</th><th>Nature</th><th>Payer</th><th>Rate</th><th>Threshold</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr class="chg"><td><span class="mono">8(i)</span></td><td><strong>Life Insurance Maturity</strong> — sum under life insurance policy incl. bonus; other than exempt amount</td><td>Any person</td><td><span class="bdg">2% on income component</span> <span class="b-fix bdg">CHANGED from 5%</span></td><td>₹1,00,000</td><td>TDS on income portion only — not the full maturity amount. Was 5%.</td></tr>
+      <tr><td><span class="mono">8(ii)</span></td><td><strong>Purchase of Goods</strong> — any sum exceeding ₹50 lakh</td><td>Any person (buyer)</td><td><span class="bdg">0.1%</span></td><td>₹50 lakh (TDS only on excess — unique exception)</td><td>Does not apply where TDS/TCS already applicable under another provision.</td></tr>
+      <tr class="nwr"><td><span class="mono">8(iii)</span></td><td><strong>Specified Senior Citizen</strong> — total income after Chapter VIII deductions and Sec 156 rebate</td><td>Specified bank</td><td><span class="bdg">"Rates in force"</span></td><td>As applicable</td><td><span class="b-new bdg">NEW</span> Senior citizens (75+) who opt for bank-computed TDS need not file return. This entry takes precedence over all other TDS provisions — Note 5.</td></tr>
+      <tr class="nwr"><td><span class="mono">8(iv)</span></td><td><strong>Benefits or Perquisites</strong> (convertible into money or not) from business or profession of any resident</td><td>Specified person</td><td><span class="bdg">10%</span> of value</td><td>₹20,000</td><td><span class="b-new bdg">NEW</span> Covers all non-cash benefits, gifts, freebies. Payer must ensure tax paid before providing benefit if no cash available. Covers both cash and non-cash benefits — Note 2.</td></tr>
+      <tr class="chg"><td><span class="mono">8(v)</span></td><td><strong>E-commerce Operator Payments</strong> — to e-commerce participant for sale of goods or services</td><td>Any e-commerce operator</td><td><span class="bdg">0.1%</span> of gross amount</td><td>Nil <span class="b-fix bdg">CHANGED from ₹5L/yr</span></td><td>Individual/HUF participants with sales ≤₹5L and PAN/Aadhaar furnished: exempt — 393(4) Sl.11. Customer direct payments to sellers deemed as paid by operator. Takes precedence except where 8(vi) also applies.</td></tr>
+      <tr><td><span class="mono">8(vi)</span></td><td><strong>Virtual Digital Assets (VDA)</strong> — consideration for transfer of crypto, NFTs, all notified digital assets</td><td>Any person</td><td><span class="bdg">1%</span></td><td>Nil (subject to 393(4) Sl.12 exemptions)</td><td>Threshold exemptions: ₹50,000 for small individual/HUF; ₹10,000 for others. VDA-for-VDA: ensure tax paid before releasing. If both 8(v) and 8(vi) apply — only 8(vi) applies.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ════════ TAB 3 ════════ -->
+<div id="t3" class="tp">
+  <div class="hero">
+    <div class="hlbl">Part 3 — Section 393(2)</div>
+    <h2>Non-Resident Payments — All 17 Entries</h2>
+    <p>Payments to <strong>non-residents and foreign companies</strong>. Generally no threshold. DTAA can reduce or eliminate the rate where TRC + Form 10F is provided. <strong>Key correction:</strong> Sl.17 (residual) is <strong>"Rates in force"</strong>, not a fixed 20%.</p>
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th>Sl.</th><th>Nature of Income</th><th>Payee</th><th>Payer</th><th>Rate</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Income of Foreign Sportsmen / Entertainers</strong> (Sec 211) — sport, advertisements, articles to Indian media</td><td>Non-resident sportsman/entertainer (not citizen of India); non-resident sports association</td><td>Any person</td><td><span class="bdg b-red">20%</span></td></tr>
+      <tr><td>2</td><td><strong>Interest on Foreign Currency Borrowings</strong> — loan / long-term infrastructure bond approved by Govt; on or after 1 Jul 2012, before 1 Jul 2023</td><td>Non-resident (not company) or foreign company</td><td>Indian company or business trust</td><td><span class="bdg b-teal">5%</span></td></tr>
+      <tr><td>3</td><td><strong>Interest on Rupee-Denominated Bonds (Masala Bonds)</strong> — issued before 1 Jul 2023</td><td>Non-resident (not company) or foreign company</td><td>Indian company or business trust</td><td><span class="bdg b-teal">5%</span></td></tr>
+      <tr><td>4(a)</td><td><strong>Interest on Bonds listed on IFSC stock exchange</strong> — issued 1 Apr 2020 to 30 Jun 2023</td><td>Non-resident (not company) or foreign company</td><td>Indian company or business trust</td><td><span class="bdg b-teal">4%</span></td></tr>
+      <tr class="chg"><td>4(b)</td><td><strong>Interest on Bonds listed on IFSC stock exchange</strong> — issued on or after 1 Jul 2023</td><td>Non-resident (not company) or foreign company</td><td>Indian company or business trust</td><td><span class="bdg b-orange">9%</span> <span class="b-fix bdg">CORRECTED from 4%</span></td></tr>
+      <tr><td>5</td><td><strong>Interest from Infrastructure Debt Fund</strong> (Sch VII Sl.46)</td><td>Non-resident (not company) or foreign company</td><td>Infrastructure debt fund</td><td><span class="bdg b-teal">5%</span></td></tr>
+      <tr><td>6(a)</td><td><strong>Business Trust distributed income</strong> — interest in nature (Sch V Sl.3.B(a))</td><td>Non-resident unit-holder</td><td>Any business trust</td><td><span class="bdg b-teal">5%</span></td></tr>
+      <tr><td>6(b)</td><td><strong>Business Trust distributed income</strong> — dividend in nature (Sch V Sl.3.B(b))</td><td>Non-resident unit-holder</td><td>Any business trust</td><td><span class="bdg">10%</span></td></tr>
+      <tr><td>7</td><td><strong>Business Trust distributed income</strong> — capital gains nature (Sch V Sl.4)</td><td>Non-resident unit-holder</td><td>Any business trust</td><td><span class="bdg">"Rates in force"</span></td></tr>
+      <tr><td>8</td><td><strong>Investment Fund income</strong> (Sec 224) — other than exempt portion</td><td>Non-resident unit-holder</td><td>Investment fund (Sec 224)</td><td><span class="bdg">"Rates in force"</span></td></tr>
+      <tr><td>9</td><td><strong>Securitisation Trust income</strong> (Sec 221)</td><td>Non-resident investor</td><td>Securitisation trust (Sec 221)</td><td><span class="bdg">"Rates in force"</span></td></tr>
+      <tr><td>10</td><td><strong>Mutual Fund units income</strong> (Sch VII Sl.20/21); units from specified company</td><td>Non-resident (not company) or foreign company</td><td>Any person</td><td>20%; or DTAA rate if TRC furnished (Note 2)</td></tr>
+      <tr><td>11</td><td><strong>Offshore Fund income</strong> in respect of units (Sec 208)</td><td>Offshore fund</td><td>Any person</td><td><span class="bdg">10%</span></td></tr>
+      <tr><td>12</td><td><strong>Long-term capital gains</strong> from transfer of Offshore Fund units (Sec 208)</td><td>Offshore fund</td><td>Any person</td><td><span class="bdg">12.5%</span></td></tr>
+      <tr><td>13</td><td><strong>Interest or Dividends on GDRs / Bonds</strong> (Sec 209)</td><td>Non-resident</td><td>Any person</td><td><span class="bdg">10%</span></td></tr>
+      <tr><td>14</td><td><strong>Long-term capital gains from GDRs / Bonds</strong> (Sec 209)</td><td>Non-resident</td><td>Any person</td><td><span class="bdg">12.5%</span></td></tr>
+      <tr><td>15</td><td><strong>FII income from listed securities</strong> (Sec 210(1) Table Sl.1)</td><td>Foreign Institutional Investor</td><td>Any person</td><td>20%; or DTAA rate if TRC furnished. Capital gains exempt — 393(4) Sl.16</td></tr>
+      <tr><td>16</td><td><strong>Specified Fund income from securities</strong> (Sec 210(1) Table Sl.1)</td><td>Specified fund (Sch VI Note 1(g))</td><td>Any person</td><td><span class="bdg">10%</span></td></tr>
+      <tr class="chg"><td>17</td><td><strong>Residual / Any other sum</strong> chargeable to tax in India — interest or any other sum; not salary</td><td>Non-resident (not company) or foreign company</td><td>Any person</td><td><span class="bdg">"Rates in force"</span> <span class="b-fix bdg">CORRECTED: Not fixed 20%</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="info i-note"><span class="ic">📌</span><div><strong>Extraterritorial Reach of Sl. 17 (Note 3):</strong> The obligation extends to <em>all persons</em>, resident or non-resident, regardless of whether the non-resident has any residence, PE, business connection, or any other presence in India. Even offshore-to-offshore payments can attract Indian TDS if income "accrues or arises" in India.</div></div>
+
+  <div class="g2">
+    <div class="card c-green"><h3>✅ Apply DTAA Rate When:</h3><ul><li>India has a tax treaty with payee's country</li><li>Non-resident provides valid Tax Residency Certificate (TRC)</li><li>Non-resident provides Form 10F</li><li>DTAA rate is lower than domestic rate</li></ul></div>
+    <div class="card c-red"><h3>🚫 DTAA Cannot Apply When:</h3><ul><li>TRC / Form 10F not provided</li><li>No treaty between India and that country</li><li>Treaty benefit denied by GAAR / PPT</li><li>Beneficial Ownership requirements not met</li></ul></div>
+  </div>
+</div>
+
+<!-- ════════ TAB 4 ════════ -->
+<div id="t4" class="tp">
+  <div class="hero">
+    <div class="hlbl">Part 4 — Section 393(3)</div>
+    <h2>Payments to Any Person — 7 Entries</h2>
+    <p>Section 393(3) applies regardless of whether the payee is resident or non-resident. TDS deducted at time of <strong>payment</strong> (not credit). Multiple rate corrections from the old document.</p>
+  </div>
+
+  <div class="info i-fix"><span class="ic">🔴</span><div><strong>Multiple Corrections Here:</strong> Lottery/winnings/horse racing: <span class="strike">30%</span> → <strong>"Rates in force"</strong>. Lottery ticket agent: <span class="strike">5%/₹15K</span> → <strong>2%/₹20,000</strong>. Partner remuneration: <span class="strike">slab rates</span> → <strong>10% fixed with ₹20,000 threshold</strong>. Cash withdrawal non-filer slab (5%/₹20L) removed entirely.</div></div>
+
+  <table class="tbl">
+    <thead><tr><th>Sl.</th><th>Nature of Income</th><th>Payer</th><th>Rate</th><th>Threshold</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr class="chg"><td>1</td><td><strong>Lottery / Crossword Puzzle / Card Game / Gambling / Betting Winnings</strong></td><td>Any person</td><td><span class="bdg">"Rates in force"</span> <span class="b-fix bdg">CHANGED from 30%</span></td><td>₹10,000 per single transaction</td><td>If wholly in kind or cash insufficient — ensure tax paid before releasing winnings.</td></tr>
+      <tr class="chg"><td>2</td><td><strong>Online Game Net Winnings</strong></td><td>Any person</td><td><span class="bdg">"Rates in force"</span> <span class="b-fix bdg">CHANGED from 30%</span></td><td>As per Note 1 — net winnings concept</td><td>TDS on: (a) net winnings at year-end in user account; AND (b) at time of withdrawal on net winnings in that withdrawal + remaining balance at year-end.</td></tr>
+      <tr class="chg"><td>3</td><td><strong>Horse Racing Winnings</strong></td><td>Bookmaker or Government-licensed horse racing entity</td><td><span class="bdg">"Rates in force"</span> <span class="b-fix bdg">CHANGED from 30%</span></td><td>₹10,000 per single transaction</td><td>Only Government-authorised racing events.</td></tr>
+      <tr class="chg"><td>4</td><td><strong>Lottery Ticket Agents</strong> — commission, remuneration or prize to agents stocking / distributing / selling lottery tickets</td><td>Any person</td><td><span class="bdg">2%</span> <span class="b-fix bdg">CHANGED from 5%</span></td><td>₹20,000 <span class="b-fix bdg">CHANGED from ₹15,000</span></td><td>Deducted at earlier of credit or payment.</td></tr>
+      <tr class="chg"><td>5</td><td><strong>Cash Withdrawals</strong> — paid in cash from one or more accounts maintained by any person (recipient)</td><td>Banking company / Co-operative bank / Post office</td><td><span class="bdg">2%</span></td><td>₹3 crore (co-operative society recipients); ₹1 crore (all others) <span class="b-fix bdg">CORRECTED</span></td><td>Non-filer 5% slab and ₹20L non-filer threshold <strong>removed</strong> (consistent with removal of Sec 206AB w.e.f. 1 Apr 2025). Payments to Govt, banks, business correspondents, white-label ATM operators: exempt — 393(4) Sl.18.</td></tr>
+      <tr><td>6</td><td><strong>NSS Withdrawals</strong> — amount referred to in Sec 80CCA(2)(a) of IT Act 1961</td><td>Any person</td><td><span class="bdg">10%</span></td><td>₹2,500</td><td>Threshold ₹2,500 retained per IT Act 2025 statutory text. Payment to heirs: exempt — 393(4) Sl.19.</td></tr>
+      <tr class="chg"><td>7</td><td><strong>Partner Remuneration</strong> — salary, remuneration, commission, bonus or interest paid to a partner or credited to capital/other account</td><td>Any person, being a firm</td><td><span class="bdg">10%</span> <span class="b-fix bdg">CHANGED from slab rates</span></td><td>₹20,000 <span class="b-new bdg">CONFIRMED</span></td><td>Fixed 10% — not slab rates. Applies to firms and LLPs. Covers all payments to partners including interest on capital. Threshold ₹20,000 aggregate in a tax year.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ════════ TAB 5 ════════ -->
+<div id="t5" class="tp">
+  <div class="hero">
+    <div class="hlbl">Part 5 — Section 393(4), (5) &amp; (6)</div>
+    <h2>Exemptions — Complete No-Deduction Rules</h2>
+    <p>The IT Act 2025 lists <strong>19 specific conditions</strong> under 393(4) where no TDS is deducted, absolute exemptions under 393(5), and the Form 15G/15H declaration route under 393(6).</p>
+  </div>
+
+  <div class="stit">393(5) — Absolute Exemptions (No TDS Ever)</div>
+  <div class="card c-blue" style="margin-bottom:18px">
+    <h3>🛡️ No TDS at All — No Form 15G/15H Required</h3>
+    <p>No person shall deduct TDS from any amount payable to:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px 20px;margin-top:10px;font-size:12.5px;color:var(--slate)">
+      <div>● The Government</div>
+      <div>● Reserve Bank of India (RBI)</div>
+      <div>● Corporation established by Central Act — exempt from income-tax</div>
+      <div>● Mutual Fund (Sch VII Sl.20 or 21) — for interest, dividend, or any other income</div>
+    </div>
+  </div>
+
+  <div class="stit">393(4) — All 19 Specific No-Deduction Conditions</div>
+  <table class="tbl">
+    <thead><tr><th>Sl.</th><th>TDS Provision</th><th>Condition for No Deduction</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Commission — 393(1) Sl.1(ii)</td><td>Commission payable by <strong>BSNL or MTNL</strong> to their PCO franchisees.</td></tr>
+      <tr><td>2</td><td>Rent — 393(1) Sl.2(ii)</td><td>Rent to a <strong>REIT (Business Trust)</strong> in respect of real estate assets <em>owned directly</em> by the trust.</td></tr>
+      <tr><td>3</td><td>Compulsory acquisition — 393(1) Sl.3(iii)</td><td>Award / agreement exempt under <strong>Sec 96 of the Right to Fair Compensation Act, 2013</strong>.</td></tr>
+      <tr><td>4</td><td>MF units income — 393(1) Sl.4(i)</td><td>Income is of the nature of <strong>capital gain</strong>.</td></tr>
+      <tr><td>5</td><td>Business Trust income — 393(1) Sl.4(ii)</td><td>Income of nature Sch V [Sl.3.B(b)] if the <strong>SPV has not exercised the option under Sec 200</strong>.</td></tr>
+      <tr><td>6</td><td>Interest on securities — 393(1) Sl.5(i)</td><td>Interest on: National Development Bonds; specified notified debentures; Government securities (except 8% Savings 2003, 7.75% Savings 2018, Floating Rate Savings 2020 Taxable, and any other notified taxable Govt securities); interest to LIC / GIC / other insurers (on owned securities); interest to business trust from SPV.</td></tr>
+      <tr><td>7</td><td>Other interest — 393(1) Sl.5(ii) &amp; (iii)</td><td>Interest paid to: banking companies; financial corporations (Central/State Act); LIC; UTI; insurance companies; notified institutions; co-op society to member / other co-op; deposits with primary agricultural credit societies / co-op land banks; non-time deposits with co-op banks (unless turnover &gt; ₹50Cr and interest &gt; threshold); interest by Central Govt under IT/Wealth Tax/Gift Tax Acts; deposits under notified Govt schemes; non-time deposits with banking companies; motor accident tribunal interest ≤₹50,000; zero coupon bonds by infrastructure/public sector entities; Sch V Sl.3 interest; <strong>interest by firm to its own partner</strong>.</td></tr>
+      <tr><td>8</td><td>Contracts — 393(1) Sl.6(i)</td><td>(a) Goods carriage contractor: (i) owns ≤10 vehicles at any time in tax year, (ii) furnishes declaration with PAN; (b) Payment by individual/HUF for <strong>personal purposes only</strong>.</td></tr>
+      <tr><td>9</td><td>Professional/technical fees — 393(1) Sl.6(iii)</td><td>Payment by individual or HUF for <strong>personal purposes only</strong>.</td></tr>
+      <tr><td>10</td><td>Dividend — 393(1) Sl.7</td><td>Dividend paid to: (a) LIC (owned securities); (b) GIC or four subsidiaries (owned shares); (c) any other insurer (owned shares); (d) Business Trust SPV (Sch V Note 2); (e) Central Govt notified persons; (f) individual shareholder — amount ≤₹10,000 and paid by <strong>non-cash mode</strong>.</td></tr>
+      <tr><td>11</td><td>E-commerce — 393(1) Sl.8(v)</td><td>E-commerce participant is: (a) individual or HUF; AND (b) gross sales ≤₹5,00,000 in tax year; AND (c) PAN or Aadhaar furnished to operator.</td></tr>
+      <tr><td>12</td><td>VDA — 393(1) Sl.8(vi)</td><td>Aggregate consideration does not exceed: (a) ₹50,000 — small individual/HUF buyers (business ≤₹1Cr or profession ≤₹50L or no business income); (b) ₹10,000 — all other persons.</td></tr>
+      <tr><td>13</td><td>Business Trust income — 393(2) Sl.6</td><td>Income of nature Sch V [Sl.3.B(b)] if SPV has not exercised option under Sec 200.</td></tr>
+      <tr><td>14</td><td>Investment Fund income — 393(2) Sl.8</td><td>Income that is <strong>not chargeable to tax</strong> under the Act.</td></tr>
+      <tr><td>15</td><td>Non-resident MF units — 393(2) Sl.10</td><td>Income payable in respect of UTI units to <strong>non-resident Indian or non-resident HUF</strong>, subject to prescribed conditions.</td></tr>
+      <tr><td>16</td><td>FII income — 393(2) Sl.15</td><td>Income by way of <strong>capital gains</strong> from transfer of securities (Sec 210) payable to FII.</td></tr>
+      <tr><td>17</td><td>Specified Fund income — 393(2) Sl.16</td><td>Income exempt as per <strong>Sch VI Table Sl. Nos. 1 to 4</strong>.</td></tr>
+      <tr><td>18</td><td>Cash withdrawals — 393(3) Sl.5</td><td>Payment to: (a) Government; (b) banking company / co-op bank / post office; (c) business correspondent of bank as per RBI guidelines; (d) white-label ATM operator as per RBI authorisation.</td></tr>
+      <tr><td>19</td><td>NSS deposits — 393(3) Sl.6</td><td>Payment made to <strong>heirs of an assessee</strong>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="stit">393(6) — Form 15G / 15H Declaration Route</div>
+  <div class="g2">
+    <div class="card c-teal">
+      <h3>📄 Form 15G — Resident Individual (below 60)</h3>
+      <p>A resident individual can submit a declaration that estimated total income tax for the tax year is nil. Applicable provisions:</p>
+      <ul style="margin-top:8px">
+        <li>PF accumulated balance — Sec 392(7)</li>
+        <li>Insurance commission — 393(1) Sl.1(i)</li>
+        <li>Rent — 393(1) Sl.2(ii)</li>
+        <li>MF units income — 393(1) Sl.4(i)</li>
+        <li>Interest (all three entries) — 393(1) Sl.5(i)(ii)(iii)</li>
+        <li>Life insurance maturity — 393(1) Sl.8(i)</li>
+        <li>Dividend — 393(1) Sl.7</li>
+      </ul>
+      <br>
+      <p><strong>Key condition:</strong> Not applicable if aggregate income likely exceeds maximum amount not chargeable to tax <em>(except for senior citizens 60+)</em>.</p>
+    </div>
+    <div class="card c-green">
+      <h3>📄 Any Person (Not Company/Firm) — Sl. 2</h3>
+      <p>Any person other than a company or firm can submit declaration for provisions (a) to (f) of Sl.1.C above — <strong>not including dividend (g)</strong>.</p>
+      <br>
+      <p><strong>Declaration forwarding — Section 393(7):</strong> Person receiving the declaration must forward a copy to the Principal CIT / CIT on or before the <strong>7th of the next month</strong>.</p>
+      <br>
+      <p><strong>Invalid without PAN:</strong> If valid PAN is not furnished, the declaration becomes invalid — Sec 397(2)(f).</p>
+    </div>
+  </div>
+  <div class="info i-warn"><span class="ic">⚠️</span><div><strong>False Declaration:</strong> Filing a false Form 15G/15H is a criminal offence under the Income Tax Act — punishable with rigorous imprisonment up to 7 years plus fine. The deductee bears full responsibility.</div></div>
+
+  <div class="stit">393(8) &amp; 393(9) — OBU and NPS Trust Exemptions</div>
+  <div class="g2">
+    <div class="card c-gold"><h3>🏦 Offshore Banking Unit (IFSC) — 393(8)</h3><p>Irrespective of 393(6), <strong>no TDS</strong> on interest paid by an OBU on borrowings from, or deposits made on or after 1 April 2005 by, a <strong>non-resident or person not ordinarily resident in India</strong>. Policy incentive for GIFT City / IFSC. Does not extend to payments to Indian residents.</p></div>
+    <div class="card c-green"><h3>🏛️ NPS Trust — 393(9)</h3><p>Irrespective of anything in Chapter XIX (TDS chapter), <strong>no TDS</strong> on any payment to a person for or on behalf of the <strong>New Pension System Trust</strong> (Sch VII Sl.41). Covers all income received by NPS Trust — interest, dividends, capital gains, other income.</p></div>
+  </div>
+</div>
+
+<!-- ════════ TAB 6 ════════ -->
+<div id="t6" class="tp">
+  <div class="hero">
+    <div class="hlbl">Part 6 — Sections 393(10) &amp; (11)</div>
+    <h2>Special Rules — Grossing Up, Suspense Account &amp; More</h2>
+    <p>These provisions handle edge cases that trip up experienced practitioners. All provisions directly from the IT Act 2025 statutory text.</p>
+  </div>
+
+  <div class="stit">Rule 1 — Suspense Account Trap — Section 393(11)</div>
+  <div class="card c-red" style="margin-bottom:14px">
+    <h3>🪤 Crediting Suspense Account = TDS Triggered</h3>
+    <p>The credit of any income or sum to any account — whether called <em>"suspense account"</em> or by any other name — in the books of account of the person liable to pay, <strong>shall be deemed to be credit to the account of the payee</strong>. All TDS provisions apply accordingly.</p>
+    <br>
+    <p><strong>Trap:</strong> Booking to "Expenses Payable", "Sundry Creditors", or any payable account triggers TDS on the date of journal entry — even if cash payment is weeks later.</p>
+  </div>
+  <div class="info i-tip"><span class="ic">💡</span><div><strong>Best Practice:</strong> Deduct TDS at the time of the journal entry — not when the cheque is raised. TDS return dates should match your ledger entry dates.</div></div>
+
+  <div class="stit">Rule 2 — Grossing Up — Section 393(10)</div>
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card c-blue">
+      <h3>📐 Statutory Provision</h3>
+      <p>Where under an agreement or arrangement the tax chargeable on income of the recipient is to be borne by the payer, the income shall be increased to an amount which, after deduction of tax, becomes equal to the net amount payable under such agreement.</p>
+      <br>
+      <p><strong>Formula:</strong> Gross Amount = Net Amount ÷ (1 − TDS rate)</p>
+    </div>
+    <div class="card c-gold">
+      <h3>🔢 Worked Example</h3>
+      <p>Consultant to receive ₹90,000 net; company absorbs TDS (10%):</p>
+      <br>
+      <p>Gross = ₹90,000 ÷ 0.90 = <strong>₹1,00,000</strong></p>
+      <p>TDS = ₹1,00,000 × 10% = <strong>₹10,000</strong></p>
+      <p>Net paid = <strong>₹90,000 ✓</strong></p>
+      <br>
+      <p>Consultant's Form 26AS shows ₹1,00,000 income and ₹10,000 TDS credit.</p>
+    </div>
+  </div>
+
+  <div class="stit">Rule 3 — In-Kind Payments (Note 6 to Sl. 8(iv) &amp; 8(vi))</div>
+  <div class="card" style="margin-bottom:14px">
+    <h3>🎁 When Payment is Wholly or Partly in Kind</h3>
+    <p>Where the consideration, benefit, or perquisite: (a) is wholly in kind; (b) is partly in kind and partly in cash, but cash is insufficient to meet TDS on the whole; or (c) is a VDA exchanged for another VDA:</p>
+    <br>
+    <p>→ The person responsible for paying or providing <strong>shall ensure that the tax required to be deducted has been paid, before releasing such consideration or providing such benefit or perquisite</strong>.</p>
+    <br>
+    <p>This applies to benefits/perquisites [Sl.8(iv)] and VDA transfers [Sl.8(vi)].</p>
+  </div>
+
+  <div class="stit">Rule 4 — Deposit &amp; Filing Deadlines</div>
+  <div class="g2">
+    <div class="card c-orange">
+      <h3>⚡ TDS Obligation — Earlier of Two Dates</h3>
+      <ul>
+        <li>Date of credit in books (incl. suspense); OR</li>
+        <li>Date of actual payment (any mode)</li>
+      </ul>
+      <br>
+      <p>Once deducted, deposit by <strong>7th of next month</strong> (30 April for March deductions).</p>
+    </div>
+    <div class="card c-teal">
+      <h3>📅 Filing Deadlines (IT Act 2025)</h3>
+      <ul>
+        <li>Apr–Feb deductions: by <strong>7th of next month</strong></li>
+        <li>March deductions: by <strong>30 April</strong></li>
+        <li>Property purchase TDS: within 30 days from month-end</li>
+        <li>Quarterly returns: <strong>31 Jul · 31 Oct · 31 Jan · 31 May</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stit">Quick Reference — All Special Rules</div>
+  <table class="tbl">
+    <thead><tr><th>Rule</th><th>The Issue / Trap</th><th>Correct Treatment per IT Act 2025</th><th>Section</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Suspense A/c</strong></td><td>Booking expense to "payable" without paying cash</td><td>TDS triggered on date of journal entry — not payment date</td><td>393(11)</td></tr>
+      <tr><td><strong>Grossing Up</strong></td><td>Payer agrees to absorb TDS for payee</td><td>Gross up the net amount; TDS on grossed-up figure</td><td>393(10)</td></tr>
+      <tr><td><strong>In-Kind</strong></td><td>Benefit/VDA in kind — no cash to deduct from</td><td>Ensure recipient pays tax before benefit is released</td><td>Sl.8(iv)/(vi) Note 6</td></tr>
+      <tr><td><strong>E-comm Priority</strong></td><td>Multiple TDS provisions applying</td><td>Sl.8(v) prevails; if both 8(v) and 8(vi) apply — only 8(vi)</td><td>Sl.8(v) Note 3 &amp; 4</td></tr>
+      <tr><td><strong>Senior Citizen Bank</strong></td><td>75+ senior opts for bank-computed TDS</td><td>Sl.8(iii) takes precedence over all other TDS provisions</td><td>Sl.8(iii) Note 5</td></tr>
+      <tr><td><strong>OBU / IFSC</strong></td><td>IFSC Offshore Banking Unit paying non-residents</td><td>No TDS on interest on deposits/borrowings from non-residents (from 1 Apr 2005)</td><td>393(8)</td></tr>
+      <tr><td><strong>NPS Trust</strong></td><td>Income received by NPS Trust</td><td>No TDS on any income received by NPS Trust — complete exemption</td><td>393(9)</td></tr>
+      <tr><td><strong>Partner Interest</strong></td><td>Firm paying interest to partners</td><td>No TDS — specifically exempt under 393(4) Sl.7(c)(vii)</td><td>393(4) Sl.7</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div><!-- end .main -->
+
+<footer>
+  <strong>Section 393 — TDS Complete Guide | Income Tax Act, 2025 (Effective 1 April 2026)</strong><br>
+  All provisions corrected and verified against the statutory text of the Income Tax Act, 2025. For educational purposes only. Always consult a qualified Chartered Accountant for specific advice.
+</footer>
+
+<script>
+  function st(id, btn) {
+    document.querySelectorAll('.tp').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.tb').forEach(b=>b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+</script>
+</body>
+</html>
